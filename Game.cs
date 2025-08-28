@@ -15,7 +15,7 @@ public class Game : MonoBehaviour
     public Player Me = new Player(); Player cpu1 = new Player(); Player cpu2 = new Player(); Player cpu3 = new Player();
     int endgame = 6;
     bool Done = true, cClicked = false , losingClick = false;
-    public Text announcer;
+    public Text announcer , myName;
     public Text[] Names = new Text[3];
     public Text[] mytext = new Text[2];
     public Text[] lostText = new Text[5];
@@ -370,6 +370,7 @@ public class Game : MonoBehaviour
 
     void MeIconCheck()
     {
+        
         if (Me.card1 == 1)
         {
             if (mali == "banker")
@@ -382,7 +383,7 @@ public class Game : MonoBehaviour
         else if (Me.card1 == 2)
         {
             if (ertebat == "director")
-            {   
+            {
                 mycards[0].GetComponent<Image>().color = roleColor[1];
                 myicon[0].GetComponent<Image>().sprite = Logo[1];
                 mytext[0].text = "ﻥﺍﺩﺮﮔﺭﺎﮐ";
@@ -391,7 +392,7 @@ public class Game : MonoBehaviour
         else if (Me.card1 == 3)
         {
             if (attack == "cherik")
-            {   
+            {
                 mycards[0].GetComponent<Image>().color = roleColor[2];
                 myicon[0].GetComponent<Image>().sprite = Logo[2];
                 mytext[0].text = "ﮏﯾﺮﭼ";
@@ -400,7 +401,7 @@ public class Game : MonoBehaviour
         else if (Me.card1 == 4)
         {
             if (uniqe4 == "solh")
-            {   
+            {
                 mycards[0].GetComponent<Image>().color = roleColor[3];
                 myicon[0].GetComponent<Image>().sprite = Logo[3];
                 mytext[0].text = "ﺐﻠﻃ ﺢﻠﺻ";
@@ -409,7 +410,7 @@ public class Game : MonoBehaviour
         else if (Me.card1 == 5)
         {
             if (uniqe5 == "siasat")
-            {   
+            {
                 mycards[0].GetComponent<Image>().color = roleColor[4];
                 myicon[0].GetComponent<Image>().sprite = Logo[4];
                 mytext[0].text = "ﺭﺍﺪﻤﺘﺳﺎﯿﺳ";
@@ -755,7 +756,7 @@ public class Game : MonoBehaviour
             ClickMusic[0].SetActive(false);
             ClickMusic[1].SetActive(false);
         }
-
+        myName.text = PlayerPrefs.GetString("NAME");
         ShuffleArray(numbers, true);
         MeIconCheck();
         RoleMenuIconCheck();

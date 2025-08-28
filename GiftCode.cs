@@ -13,6 +13,7 @@ public class GiftCode : MonoBehaviour
     string code5 = "ASS4$SIN";
 
     public TMP_InputField inputField;
+    public GameObject winMusic;
 
     int[] used = new int[5];
 
@@ -28,31 +29,36 @@ public class GiftCode : MonoBehaviour
     {
         string QrCode = inputField.text;
         inputField.text = "";
-        print(QrCode);
+       
         if (QrCode == code1 && used[0] == 0)
         {
+            winMusic.GetComponent<AudioSource>().Play();
             PlayerPrefs.SetInt("code0", 1);
             used[0] = 1;
              
         }
         else if (QrCode == code2 && used[1] == 0)
-        {
+        {   
+            winMusic.GetComponent<AudioSource>().Play();
             PlayerPrefs.SetInt("code1", 1);
             used[1] = 1;
 
         }
         else if (QrCode == code3 && used[2] == 0)
-        {
+        {   
+            winMusic.GetComponent<AudioSource>().Play();
             PlayerPrefs.SetInt("code2", 1);
             used[2] = 1;
         }
         else if (QrCode == code4 && used[3] == 0)
-        {
+        {   
+            winMusic.GetComponent<AudioSource>().Play();
             PlayerPrefs.SetInt("code3", 1);
             used[3] = 1;
         }
         else if (QrCode == code5 && used[4] == 0)
-        {
+        {   
+            winMusic.GetComponent<AudioSource>().Play();
             PlayerPrefs.SetInt("code4", 1);
             used[4] = 1;
         }    
