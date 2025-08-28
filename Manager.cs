@@ -34,6 +34,7 @@ public class Manager : MonoBehaviour
             trophy = PlayerPrefs.GetInt("Trophy");
             trophyTxt.text = trophy.ToString();
             score.text = trophy.ToString();
+            
             if (trophy <= 400)
             {
                   nickName.text = "ﻦﯿﭼﺮﺒﺧ";
