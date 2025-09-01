@@ -111,7 +111,7 @@ public class Game : MonoBehaviour
         {
 
             //testing
-            int ran = 1;//Random.Range(1, 5);
+            int ran = 2;//Random.Range(1, 5);
             //
             switch (ran)
             {
@@ -789,7 +789,7 @@ public class Game : MonoBehaviour
         RoleMenuIconCheck();
 
         //test
-        Me.coin = 10;
+        cpu1.coin = 4;
         //
 
 
@@ -1390,11 +1390,12 @@ public class Game : MonoBehaviour
             } while ((ran == 1) || (ran == 2 && !cpu2.Alive) || (ran == 3 && !cpu3.Alive) || (ran == WhoSolh));
 
             //testing
-           
+            ran = 2;
+           //
 
             if (ran == 2)
             {
-                
+
                 announcer.text = " ﺩﺮﮐ ﻪﻠﻤﺣ " + name_script.cpu2Name + " ﻪﺑ " + name_script.cpu1Name;
                 yield return new WaitForSeconds(4);
                 if (cpu2.card1 == 3 || cpu2.card2 == 3)
@@ -1481,7 +1482,7 @@ public class Game : MonoBehaviour
                         AllCheckAlive();
                         yield return new WaitForSeconds(2);
 
-                      endgame--;
+                        endgame--;
                     }
                     else
                     {
@@ -1494,7 +1495,7 @@ public class Game : MonoBehaviour
                 {
                     int ran4 = Random.Range(1, 5);
                     //testing
-                   
+
                     //
                     if (ran4 == 1)
                     {
@@ -1622,7 +1623,7 @@ public class Game : MonoBehaviour
                                 yield return new WaitForSeconds(2);
                                 endgame--;
                             }
-                        cpu2.Alive = false;
+                            cpu2.Alive = false;
                         }
                         else
                         {
@@ -1703,13 +1704,14 @@ public class Game : MonoBehaviour
                         printLost();
                         AllCheckAlive();
                         yield return new WaitForSeconds(2);
-                     endgame--;
+                        endgame--;
                     }
                 }
             }
             else if (ran == 3)
-            {print("here3");
-                
+            {
+                print("here3");
+
 
                 announcer.text = " ﺩﺮﮐ ﻪﻠﻤﺣ " + name_script.cpu3Name + " ﻪﺑ " + name_script.cpu1Name;
                 yield return new WaitForSeconds(4);
@@ -1797,7 +1799,7 @@ public class Game : MonoBehaviour
                         AllCheckAlive();
                         yield return new WaitForSeconds(2);
 
-                     endgame--;
+                        endgame--;
                     }
                     else
                     {
@@ -1939,7 +1941,7 @@ public class Game : MonoBehaviour
 
 
 
-                         cpu3.Alive = false;
+                            cpu3.Alive = false;
                         }
                         else
                         {
@@ -2020,18 +2022,19 @@ public class Game : MonoBehaviour
                         printLost();
                         AllCheckAlive();
                         yield return new WaitForSeconds(2);
-                      endgame--;
+                        endgame--;
                     }
                 }
             }
             else if (ran == 0)
-            {print("wow");
+            {
+                print("wow");
                 announcer.text = " ﺩﺮﮐ ﻪﻠﻤﺣ ﺎﻤﺷ ﻪﺑ " + name_script.cpu1Name;
                 yield return new WaitForSeconds(2.5f);
                 Reaction.SetActive(true);
-                yield return new WaitUntil(()=> robotWait == true);
+                yield return new WaitUntil(() => robotWait == true);
                 robotWait = false;
-                 
+
                 print("myreaction = " + myReaction);
                 yield return new WaitForSeconds(1);
                 if (myReaction)
@@ -2041,14 +2044,15 @@ public class Game : MonoBehaviour
                     {
                         announcer.text = " ﺖﻓﺮﯾﺬﭙﻧ ﺍﺭ ﺎﻤﺷ ﻡﺍﺪﻗﺍ " + name_script.cpu1Name;
                         yield return new WaitForSeconds(1);
-                        
+
 
                         if (Me.card1 == 3 || Me.card2 == 3)
-                        {announcer.color = Color.green;
-                        announcer.text =  " ﯼﺪﺷ ﻩﺪﻧﺮﺑ ";
-                        yield return new WaitForSeconds(1.5f);
-                        announcer.text = "";
-                        announcer.color = Color.black;
+                        {
+                            announcer.color = Color.green;
+                            announcer.text = " ﯼﺪﺷ ﻩﺪﻧﺮﺑ ";
+                            yield return new WaitForSeconds(1.5f);
+                            announcer.text = "";
+                            announcer.color = Color.black;
                             int ran2;
                             do
                             {
@@ -2121,11 +2125,11 @@ public class Game : MonoBehaviour
                         }
                         else
                         {
-                        announcer.color = Color.green;
-                        announcer.text =  " ﯼﺩﺭﻮﺧ ﺖﺴﮑﺷ ";
-                        yield return new WaitForSeconds(1.5f);
-                        announcer.text = "";
-                        announcer.color = Color.black;
+                            announcer.color = Color.red;
+                            announcer.text = " ﯼﺩﺭﻮﺧ ﺖﺴﮑﺷ ";
+                            yield return new WaitForSeconds(1.5f);
+                            announcer.text = "";
+                            announcer.color = Color.black;
                             int joon = 0;
                             if (Me.card1 != -1)
                                 joon++;
@@ -2134,11 +2138,12 @@ public class Game : MonoBehaviour
                             if (joon == 2)
                             {
                                 losingy();
-                                yield return new WaitUntil(() => losetwice == true);
-                                losetwice = false;
+                                yield return new WaitUntil(() => losingClick == true);
+                                losingClick = false;
+                                yield return new WaitForSeconds(1.5f);
                                 losingy();
-                                yield return new WaitUntil(() => losetwice == true);
-                                losetwice = false;
+                                yield return new WaitUntil(() => losingClick == true);
+                                losingClick = false;
                             }
                             else
                             {
@@ -2150,7 +2155,8 @@ public class Game : MonoBehaviour
                         }
                     }
                     else
-                    {announcer.text = " ﺖﻓﺮﯾﺬﭙ ﺍﺭ ﺎﻤﺷ ﻡﺍﺪﻗﺍ " + name_script.cpu1Name;
+                    {
+                        announcer.text = " ﺖﻓﺮﯾﺬﭙ ﺍﺭ ﺎﻤﺷ ﻡﺍﺪﻗﺍ " + name_script.cpu1Name;
                         yield return new WaitForSeconds(1);
                         //done;
                     }
@@ -2907,7 +2913,7 @@ endgame--;
                             endgame--;
                         }
                         else
-                        {announcer.color = Color.green;
+                        {announcer.color = Color.red;
                         announcer.text =  " ﯼﺩﺭﻮﺧ ﺖﺴﮑﺷ ";
                         yield return new WaitForSeconds(1.5f);
                         announcer.text = "";
@@ -2920,11 +2926,12 @@ endgame--;
                             if (joon == 2)
                             {
                                  losingy();
-                                yield return new WaitUntil(() => losetwice == true);
-                                losetwice = false;
+                                yield return new WaitUntil(() => losingClick == true);
+                                losingClick = false;
+                                yield return new WaitForSeconds(1.5f);
                                 losingy();
-                                yield return new WaitUntil(() => losetwice == true);
-                                losetwice = false;
+                                yield return new WaitUntil(() => losingClick == true);
+                                losingClick = false;
                             }
                             else
                             {
@@ -3690,7 +3697,7 @@ endgame--;
                             endgame--;
                         }
                         else
-                        {announcer.color = Color.green;
+                        {announcer.color = Color.red;
                         announcer.text =  " ﯼﺩﺭﻮﺧ ﺖﺴﮑﺷ ";
                         yield return new WaitForSeconds(1.5f);
                         announcer.text = "";
@@ -3703,11 +3710,12 @@ endgame--;
                             if (joon == 2)
                             {
                                 losingy();
-                                yield return new WaitUntil(() => losetwice == true);
-                                losetwice = false;
+                                yield return new WaitUntil(() => losingClick == true);
+                                losingClick = false;
+                                yield return new WaitForSeconds(1.5f);
                                 losingy();
-                                yield return new WaitUntil(() => losetwice == true);
-                                losetwice = false;
+                                yield return new WaitUntil(() => losingClick == true);
+                                losingClick = false;
                             }
                             else
                             {
@@ -5696,8 +5704,8 @@ endgame--;
                 permision = false;
 
             //testing
-           
-            
+
+            permision = true;
             //
 
             if (permision)
@@ -8385,7 +8393,7 @@ announcer.text = "";
             //8 is coup
 
             //testing
-           
+            ran = 5;
             //
 
             if (cpu1.coin >= 7)
@@ -8472,7 +8480,8 @@ announcer.text = "";
                 
                 bool allow = RobotOffCheck(cpu1, op);
                 // testing
-                
+                allow = true;
+                op = 3;
                 //
                 if (allow)
                 {
@@ -8503,9 +8512,9 @@ announcer.text = "";
                     yield return new WaitForSeconds(2);
                     StartCoroutine(earny());
                     yield return new WaitForSeconds(1);
-                AllCheckAlive();
-                next();
-                Done = true;
+                    AllCheckAlive();
+                    next();
+                    Done = true;
                 }
 
 
@@ -8523,7 +8532,7 @@ announcer.text = "";
                     coupChoose = Random.Range(1, 4);
                 } while ((coupChoose == 1 && !Me.Alive) || (coupChoose == 2 && !cpu2.Alive) || (coupChoose == 3 && !cpu3.Alive));
 
-
+                
 
                 if (coupChoose == 1)
                 {
@@ -8558,7 +8567,7 @@ announcer.text = "";
                         {
                             if (mali == "banker")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ " + name_script.cpu2Name;
                             }
 
                         }
@@ -8566,7 +8575,7 @@ announcer.text = "";
                         {
                             if (ertebat == "director")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ " + name_script.cpu2Name;
                             }
 
                         }
@@ -8574,7 +8583,7 @@ announcer.text = "";
                         {
                             if (attack == "cherik")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ " + name_script.cpu2Name;
                             }
 
                         }
@@ -8582,7 +8591,7 @@ announcer.text = "";
                         {
                             if (uniqe4 == "solh")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ " + name_script.cpu2Name;
                             }
 
                         }
@@ -8590,7 +8599,7 @@ announcer.text = "";
                         {
                             if (uniqe5 == "siasat")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ " + name_script.cpu2Name;
                             }
 
                         }
@@ -8619,35 +8628,35 @@ announcer.text = "";
                         {
                             if (mali == "banker")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ " + name_script.cpu2Name;
                             }
                         }
                         else if (box == 2)
                         {
                             if (ertebat == "director")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ " + name_script.cpu2Name;
                             }
                         }
                         else if (box == 3)
                         {
                             if (attack == "cherik")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ " + name_script.cpu2Name;
                             }
                         }
                         else if (box == 4)
                         {
                             if (uniqe4 == "solh")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ " + name_script.cpu2Name;
                             }
                         }
                         else if (box == 5)
                         {
                             if (uniqe5 == "siasat")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ " + name_script.cpu2Name;
                             }
                         }
 
@@ -8689,7 +8698,7 @@ announcer.text = "";
                         {
                             if (mali == "banker")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ " + name_script.cpu3Name;
                             }
 
                         }
@@ -8697,7 +8706,7 @@ announcer.text = "";
                         {
                             if (ertebat == "director")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ " + name_script.cpu3Name;
                             }
 
                         }
@@ -8705,7 +8714,7 @@ announcer.text = "";
                         {
                             if (attack == "cherik")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ " + name_script.cpu3Name;
                             }
 
                         }
@@ -8713,7 +8722,7 @@ announcer.text = "";
                         {
                             if (uniqe4 == "solh")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ " + name_script.cpu3Name;
                             }
 
                         }
@@ -8721,7 +8730,7 @@ announcer.text = "";
                         {
                             if (uniqe5 == "siasat")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ " + name_script.cpu3Name;
                             }
 
                         }
@@ -8749,35 +8758,35 @@ announcer.text = "";
                         {
                             if (mali == "banker")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ " + name_script.cpu3Name;
                             }
                         }
                         else if (box == 2)
                         {
                             if (ertebat == "director")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ " + name_script.cpu3Name;
                             }
                         }
                         else if (box == 3)
                         {
                             if (attack == "cherik")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ " + name_script.cpu3Name;
                             }
                         }
                         else if (box == 4)
                         {
                             if (uniqe4 == "solh")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ " + name_script.cpu3Name;
                             }
                         }
                         else if (box == 5)
                         {
                             if (uniqe5 == "siasat")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ " + name_script.cpu3Name;
                             }
                         }
 
@@ -8988,7 +8997,7 @@ announcer.text = "";
                         {
                             if (mali == "banker")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ " + name_script.cpu1Name;
                             }
 
                         }
@@ -8996,7 +9005,7 @@ announcer.text = "";
                         {
                             if (ertebat == "director")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ " + name_script.cpu1Name;
                             }
 
                         }
@@ -9004,7 +9013,7 @@ announcer.text = "";
                         {
                             if (attack == "cherik")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ " + name_script.cpu1Name;
                             }
 
                         }
@@ -9012,7 +9021,7 @@ announcer.text = "";
                         {
                             if (uniqe4 == "solh")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ " + name_script.cpu1Name;
                             }
 
                         }
@@ -9020,7 +9029,7 @@ announcer.text = "";
                         {
                             if (uniqe5 == "siasat")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ " + name_script.cpu1Name;
                             }
 
                         }
@@ -9049,35 +9058,35 @@ announcer.text = "";
                         {
                             if (mali == "banker")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ " + name_script.cpu1Name;
                             }
                         }
                         else if (box == 2)
                         {
                             if (ertebat == "director")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ " + name_script.cpu1Name;
                             }
                         }
                         else if (box == 3)
                         {
                             if (attack == "cherik")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ " + name_script.cpu1Name;
                             }
                         }
                         else if (box == 4)
                         {
                             if (uniqe4 == "solh")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ " + name_script.cpu1Name;
                             }
                         }
                         else if (box == 5)
                         {
                             if (uniqe5 == "siasat")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ " + name_script.cpu1Name;
                             }
                         }
 
@@ -9119,7 +9128,7 @@ announcer.text = "";
                         {
                             if (mali == "banker")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ " + name_script.cpu3Name;
                             }
 
                         }
@@ -9127,7 +9136,7 @@ announcer.text = "";
                         {
                             if (ertebat == "director")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ " + name_script.cpu3Name;
                             }
 
                         }
@@ -9135,7 +9144,7 @@ announcer.text = "";
                         {
                             if (attack == "cherik")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ " + name_script.cpu3Name;
                             }
 
                         }
@@ -9143,7 +9152,7 @@ announcer.text = "";
                         {
                             if (uniqe4 == "solh")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ " + name_script.cpu3Name;
                             }
 
                         }
@@ -9151,7 +9160,7 @@ announcer.text = "";
                         {
                             if (uniqe5 == "siasat")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ " + name_script.cpu3Name;
                             }
 
                         }
@@ -9179,35 +9188,35 @@ announcer.text = "";
                         {
                             if (mali == "banker")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ " + name_script.cpu3Name;
                             }
                         }
                         else if (box == 2)
                         {
                             if (ertebat == "director")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ " + name_script.cpu3Name;
                             }
                         }
                         else if (box == 3)
                         {
                             if (attack == "cherik")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ " + name_script.cpu3Name;
                             }
                         }
                         else if (box == 4)
                         {
                             if (uniqe4 == "solh")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ " + name_script.cpu3Name;
                             }
                         }
                         else if (box == 5)
                         {
                             if (uniqe5 == "siasat")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ" + name_script.cpu3Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ " + name_script.cpu3Name;
                             }
                         }
 
@@ -9416,7 +9425,7 @@ yield return new WaitForSeconds(1);
                         {
                             if (mali == "banker")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ " + name_script.cpu2Name;
                             }
 
                         }
@@ -9424,7 +9433,7 @@ yield return new WaitForSeconds(1);
                         {
                             if (ertebat == "director")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ " + name_script.cpu2Name;
                             }
 
                         }
@@ -9432,7 +9441,7 @@ yield return new WaitForSeconds(1);
                         {
                             if (attack == "cherik")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ " + name_script.cpu2Name;
                             }
 
                         }
@@ -9440,7 +9449,7 @@ yield return new WaitForSeconds(1);
                         {
                             if (uniqe4 == "solh")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ " + name_script.cpu2Name;
                             }
 
                         }
@@ -9448,7 +9457,7 @@ yield return new WaitForSeconds(1);
                         {
                             if (uniqe5 == "siasat")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ " + name_script.cpu2Name;
                             }
 
                         }
@@ -9477,35 +9486,35 @@ yield return new WaitForSeconds(1);
                         {
                             if (mali == "banker")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ " + name_script.cpu2Name;
                             }
                         }
                         else if (box == 2)
                         {
                             if (ertebat == "director")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ " + name_script.cpu2Name;
                             }
                         }
                         else if (box == 3)
                         {
                             if (attack == "cherik")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ " + name_script.cpu2Name;
                             }
                         }
                         else if (box == 4)
                         {
                             if (uniqe4 == "solh")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ " + name_script.cpu2Name;
                             }
                         }
                         else if (box == 5)
                         {
                             if (uniqe5 == "siasat")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ" + name_script.cpu2Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ " + name_script.cpu2Name;
                             }
                         }
 
@@ -9547,7 +9556,7 @@ yield return new WaitForSeconds(1);
                         {
                             if (mali == "banker")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ " + name_script.cpu1Name;
                             }
 
                         }
@@ -9555,7 +9564,7 @@ yield return new WaitForSeconds(1);
                         {
                             if (ertebat == "director")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ " + name_script.cpu1Name;
                             }
 
                         }
@@ -9563,7 +9572,7 @@ yield return new WaitForSeconds(1);
                         {
                             if (attack == "cherik")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ " + name_script.cpu1Name;
                             }
 
                         }
@@ -9571,7 +9580,7 @@ yield return new WaitForSeconds(1);
                         {
                             if (uniqe4 == "solh")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ " + name_script.cpu1Name;
                             }
 
                         }
@@ -9579,7 +9588,7 @@ yield return new WaitForSeconds(1);
                         {
                             if (uniqe5 == "siasat")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ " + name_script.cpu1Name;
                             }
 
                         }
@@ -9607,35 +9616,35 @@ yield return new WaitForSeconds(1);
                         {
                             if (mali == "banker")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﮑﻧﺎﺑ " + name_script.cpu1Name;
                             }
                         }
                         else if (box == 2)
                         {
                             if (ertebat == "director")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﻥﺍﺩﺮﮔﺭﺎﮐ " + name_script.cpu1Name;
                             }
                         }
                         else if (box == 3)
                         {
                             if (attack == "cherik")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﮏﯾﺮﭼ " + name_script.cpu1Name;
                             }
                         }
                         else if (box == 4)
                         {
                             if (uniqe4 == "solh")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺐﻠﻃ ﺢﻠﺻ " + name_script.cpu1Name;
                             }
                         }
                         else if (box == 5)
                         {
                             if (uniqe5 == "siasat")
                             {
-                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ" + name_script.cpu1Name;
+                                announcer.text = " ﺪﻧﺍﺯﻮﺳ ﺍﺭ ﺭﺍﺪﻤﺘﺳﺎﯿﺳ " + name_script.cpu1Name;
                             }
                         }
 
@@ -9680,6 +9689,7 @@ yield return new WaitForSeconds(1);
         {
             Me.coin -= 7;
             cointxt[0].text = Me.coin.ToString();
+            pannel.SetActive(false);
             if (!cpu1.Alive)
                 coupCircle[0].SetActive(false);
             else
@@ -10001,9 +10011,6 @@ yield return new WaitForSeconds(1);
             pannel.SetActive(false);
             Me.coin += 1;
             cointxt[0].text = Me.coin.ToString();
-            AllCheckAlive();
-            next();
-            Done = true;
         }
         else if (cpu1turn)
         {
@@ -10021,8 +10028,14 @@ yield return new WaitForSeconds(1);
             cointxt[3].text = cpu3.coin.ToString();
         }
         announcer.text = "ﻪﮑﺳ " + "+1";
-        yield return new WaitForSeconds(4);
+        yield return new WaitForSeconds(3);
         announcer.text = "";
+        if (myturn)
+        {
+            AllCheckAlive();
+            next();
+            Done = true;
+        }
     }
 
     IEnumerator Mali()
