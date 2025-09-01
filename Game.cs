@@ -49,14 +49,18 @@ public class Game : MonoBehaviour
     // Robwait = for continue after reaction -> end of reactionBtn
     // missionwait = for continue after a mission like attack or siasat is done -> Attack() and uniqe5y()
 
+    public GameObject earnMoneyOff;
 
     /// <Mali>
     public Text[] cointxt = new Text[4];
+
+    public GameObject maliOff;
     //   public GameObject maliOff;
-    
+
 
     /// <ertebat>///////////////////////////////
     public GameObject midField;
+    public GameObject ertebatOff;
     public GameObject[] midFiledIcon = new GameObject[4];
     public GameObject[] midFiledCards = new GameObject[4];
     public Text[] midFiledText = new Text[4];
@@ -82,14 +86,16 @@ public class Game : MonoBehaviour
     // public GameObject maliOff;
     int WhoSolh = -1;
     public GameObject[] solhIcon = new GameObject[4];
+    public GameObject uniqe4Off;
     ///
-    
+
 
 
     /// /// <uniqe5>
     public GameObject[] politicCircle = new GameObject[3];
     public GameObject politicCanvas;
     int whoPolitic;
+    public GameObject uniqe5Off;
     ///
     void ShuffleArray(int[] array, bool check)
     {
@@ -105,7 +111,7 @@ public class Game : MonoBehaviour
         {
 
             //testing
-            int ran = Random.Range(1, 5);
+            int ran = 1;//Random.Range(1, 5);
             //
             switch (ran)
             {
@@ -188,6 +194,17 @@ public class Game : MonoBehaviour
         Names[0].color = Color.white;
         Names[1].color = Color.white;
         Names[2].color = Color.white;
+
+        if (Me.coin < 10)
+        {
+            siasatOff.SetActive(false);
+            earnMoneyOff.SetActive(false);
+            maliOff.SetActive(false);
+            ertebatOff.SetActive(false);
+            attackOff.SetActive(false);
+            uniqe4Off.SetActive(false);
+        }
+
         //coup
         if (Me.coin < 7)
         {
@@ -202,18 +219,18 @@ public class Game : MonoBehaviour
         if (attack == "cherik")
         {
 
-        attackOff.SetActive(false); 
+            attackOff.SetActive(false);
 
-        if ((!cpu1.Alive && !cpu2.Alive && WhoSolh == 3) || (!cpu2.Alive && !cpu3.Alive && WhoSolh == 1) || (!cpu1.Alive && !cpu3.Alive && WhoSolh == 2))
-        {
-            attackOff.SetActive(true);
-        }
-        
-        if (Me.coin < 4)
-        {
-        attackOff.SetActive(true);
-        }
-            
+            if ((!cpu1.Alive && !cpu2.Alive && WhoSolh == 3) || (!cpu2.Alive && !cpu3.Alive && WhoSolh == 1) || (!cpu1.Alive && !cpu3.Alive && WhoSolh == 2))
+            {
+                attackOff.SetActive(true);
+            }
+
+            if (Me.coin < 4)
+            {
+                attackOff.SetActive(true);
+            }
+
         }
 
 
@@ -226,7 +243,17 @@ public class Game : MonoBehaviour
         {
             siasatOff.SetActive(false);
         }
-        
+
+        if (Me.coin >= 10)
+        {
+            coupOff.SetActive(false);
+            siasatOff.SetActive(true);
+            earnMoneyOff.SetActive(true);
+            maliOff.SetActive(true);
+            ertebatOff.SetActive(true);
+            attackOff.SetActive(true);
+            uniqe4Off.SetActive(true);
+        }
 
     }
 
@@ -760,7 +787,10 @@ public class Game : MonoBehaviour
         ShuffleArray(numbers, true);
         MeIconCheck();
         RoleMenuIconCheck();
-        
+
+        //test
+        Me.coin = 10;
+        //
 
 
         StartCoroutine(Robot());
