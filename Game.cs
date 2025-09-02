@@ -34,7 +34,7 @@ public class Game : MonoBehaviour
     public GameObject lostSection , End_section , pauseSection;
     string mali = "banker", ertebat = "director", attack = "cherik", uniqe4 = "solh", uniqe5 = "siasat";
     int whoCoup;
-    bool mychallange = false , myReaction = false , losetwice = false;
+    bool mychallange = false, myReaction = false;// losetwice = false;
     public Color[] roleColor = new Color[5];
 
     bool stop = false , robotWait = false , meWait = false , missionWait = false;
@@ -111,7 +111,7 @@ public class Game : MonoBehaviour
         {
 
             //testing
-            int ran = 2;//Random.Range(1, 5);
+            int ran = Random.Range(1, 5);
             //
             switch (ran)
             {
@@ -593,7 +593,7 @@ public class Game : MonoBehaviour
         lostSection.SetActive(true);
         yield return new WaitUntil(() => losingClick == true);
         lostSection.SetActive(false);
-        losetwice = true;
+    //    losetwice = true;
     }
 
     void AllCheckAlive()
@@ -789,7 +789,7 @@ public class Game : MonoBehaviour
         RoleMenuIconCheck();
 
         //test
-        cpu1.coin = 4;
+        
         //
 
 
@@ -962,8 +962,7 @@ public class Game : MonoBehaviour
         }
 
         //testing
-        
-       
+
         //
 
         if (permision)
@@ -1390,7 +1389,7 @@ public class Game : MonoBehaviour
             } while ((ran == 1) || (ran == 2 && !cpu2.Alive) || (ran == 3 && !cpu3.Alive) || (ran == WhoSolh));
 
             //testing
-            ran = 2;
+           
            //
 
             if (ran == 2)
@@ -4944,8 +4943,12 @@ endgame--;
                         ran = Random.Range(0, 4);
                     } while ((ran == 3) || (ran == 1 && !cpu1.Alive) || (ran == 2 && !cpu2.Alive) || (ran == WhoSolh));
 
+                    //test 
+                    
+
                     if (ran == 1)
-                    {announcer.text = " ﺩﺍﻮﺨﯿﻣ ﻪﮑﺳ " + name_script.cpu1Name+" ﺯﺍ " + name_script.cpu3Name;
+                    {
+                        announcer.text = " ﺩﺍﻮﺨﯿﻣ ﻪﮑﺳ " + name_script.cpu1Name + " ﺯﺍ " + name_script.cpu3Name;
                         yield return new WaitForSeconds(1.5f);
                         if (cpu1.card1 == 5 || cpu1.card2 == 5)
                         {
@@ -4953,6 +4956,7 @@ endgame--;
                             yield return new WaitForSeconds(2);
 
                             int ran2 = Random.Range(1, 4);
+                            
                             if (ran2 == 1)
                             {
                                 announcer.text = " ﺪﯿﺸﮐ ﺶﻟﺎﭼ ﻪﺑ " + name_script.cpu1Name + " " + name_script.cpu3Name;
@@ -5030,7 +5034,8 @@ endgame--;
                                 endgame--;
                             }
                             else
-                            {announcer.text = " ﺩﺮﮐ ﻝﻮﺒﻗ " + name_script.cpu3Name;
+                            {
+                                announcer.text = " ﺩﺮﮐ ﻝﻮﺒﻗ " + name_script.cpu3Name;
                                 yield return new WaitForSeconds(1.5f);
                                 //done;
                             }
@@ -5136,9 +5141,9 @@ endgame--;
                                     endgame--;
                                 }
                                 else
-                                {   
+                                {
                                     announcer.text = " ﺩﺮﮐ ﻝﻮﺒﻗ " + name_script.cpu3Name;
-                                yield return new WaitForSeconds(1.5f);
+                                    yield return new WaitForSeconds(1.5f);
                                     //done;
                                 }
                             }
@@ -5162,7 +5167,8 @@ endgame--;
                         }
                     }
                     else if (ran == 2)
-                    {announcer.text = " ﺩﺍﻮﺨﯿﻣ ﻪﮑﺳ " + name_script.cpu2Name+" ﺯﺍ " + name_script.cpu3Name;
+                    {
+                        announcer.text = " ﺩﺍﻮﺨﯿﻣ ﻪﮑﺳ " + name_script.cpu2Name + " ﺯﺍ " + name_script.cpu3Name;
                         yield return new WaitForSeconds(1.5f);
                         if (cpu2.card1 == 5 || cpu2.card2 == 5)
                         {
@@ -5247,7 +5253,7 @@ endgame--;
                                 endgame--;
                             }
                             else
-                            {   
+                            {
                                 announcer.text = " ﺩﺮﮐ ﻝﻮﺒﻗ " + name_script.cpu3Name;
                                 yield return new WaitForSeconds(1.5f);
                                 //done;
@@ -5354,9 +5360,9 @@ endgame--;
                                     endgame--;
                                 }
                                 else
-                                {   
+                                {
                                     announcer.text = " ﺩﺮﮐ ﻝﻮﺒﻗ " + name_script.cpu3Name;
-                                yield return new WaitForSeconds(1.5f);
+                                    yield return new WaitForSeconds(1.5f);
                                     //done;
                                 }
                             }
@@ -5393,10 +5399,13 @@ endgame--;
                         if (myReaction)
                         {
                             int rand = Random.Range(1, 4);
+
+                            //test
+                            
                             if (rand == 1)
                             {
-                                announcer.text = " ﺖﻓﺮﯾﺬﭙﻧ ﺍﺭ ﺎﻤﺷ ﻡﺍﺪﻗﺍ " + name_script.cpu2Name;
-                                yield return new WaitForSeconds(1);
+                                announcer.text = " ﺖﻓﺮﯾﺬﭙﻧ ﺍﺭ ﺎﻤﺷ ﻡﺍﺪﻗﺍ " + name_script.cpu3Name;
+                                yield return new WaitForSeconds(2);
                                 if (Me.card1 == 5 || Me.card2 == 5)
                                 {
                                     announcer.text = " ﺩﺭﻮﺧ ﺖﺴﮑﺷ " + name_script.cpu3Name;
@@ -5472,12 +5481,12 @@ endgame--;
                                     endgame--;
                                 }
                                 else
-                                {   
-                                    announcer.color= Color.red;
+                                {
+                                    announcer.color = Color.red;
                                     announcer.text = " ﯽﺘﺧﺎﺑ ﺍﺭ ﺶﻟﺎﭼ ";
                                     yield return new WaitForSeconds(2);
                                     announcer.text = "";
-                                    announcer.color=Color.black;
+                                    announcer.color = Color.black;
                                     losingy();
                                     yield return new WaitUntil(() => losingClick == true);
                                     losingClick = false;
@@ -5497,7 +5506,7 @@ endgame--;
                                 }
                             }
                             else
-                            {   
+                            {
                                 announcer.text = " ﺩﺮﮐ ﻝﻮﺒﻗ " + name_script.cpu3Name;
                                 yield return new WaitForSeconds(1.5f);
                                 //done
@@ -5705,7 +5714,7 @@ endgame--;
 
             //testing
 
-            permision = true;
+            
             //
 
             if (permision)
@@ -7607,7 +7616,7 @@ announcer.text = "";
                 permision = false;
 
             //testing
-          
+            
 
             if (permision)
             {
@@ -8393,7 +8402,7 @@ announcer.text = "";
             //8 is coup
 
             //testing
-            ran = 5;
+
             //
 
             if (cpu1.coin >= 7)
@@ -8480,8 +8489,7 @@ announcer.text = "";
                 
                 bool allow = RobotOffCheck(cpu1, op);
                 // testing
-                allow = true;
-                op = 3;
+               
                 //
                 if (allow)
                 {
@@ -9336,11 +9344,12 @@ yield return new WaitForSeconds(1);
                 if (ran2 == 2)
                     op = cpu3.card2;
 
+bool allow = RobotOffCheck(cpu3, op);
                 // testing
-
+                
                 //
 
-                bool allow = RobotOffCheck(cpu3, op);
+
                 if (allow)
                 {
                     if (op == 1)
@@ -9370,9 +9379,9 @@ yield return new WaitForSeconds(1);
                     yield return new WaitForSeconds(2);
                     StartCoroutine(earny());
                     yield return new WaitForSeconds(1);
-                AllCheckAlive();
-                next();
-                Done = true;
+                    AllCheckAlive();
+                    next();
+                    Done = true;
                 }
 
 
